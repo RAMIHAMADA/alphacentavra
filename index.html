@@ -33,6 +33,13 @@ small{display:block;font:700 12px Roboto,Arial,sans-serif;letter-spacing:.25em;c
 #slider{position:absolute;bottom:max(3%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,510px);min-height:66px;padding:14px 28px 14px 70px;background:#0b1d35;border:2px solid #cda374;border-radius:40px;box-shadow:0 6px 23px #082b5644;touch-action:none;user-select:none;cursor:grab;animation:rise .35s}
 #label{display:block;font:600 clamp(14px,3.85vw,18px)/1.2 Roboto,Arial,sans-serif;background:linear-gradient(105deg,#d3ab7e 35%,#fff 45%,#f5ce94 50%,white 55%,#d3ab7e 65%) 100%/300% 100%;background-clip:text;color:transparent;animation:shine 3s linear infinite}
 @keyframes rise{from{opacity:0;translate:0 12px}}
+@media(max-width:700px),(pointer:coarse){
+ #label{position:relative;color:#f2c58f;background:none;animation:none;font-weight:700}
+ @supports (mask-image:linear-gradient(black,transparent)){
+ #label::after{content:attr(data-shine);position:absolute;inset:0;pointer-events:none;color:#fff1d6;mask-image:linear-gradient(105deg,transparent 39%,black 50%,transparent 61%);mask-size:300% 100%;mask-position:100% 0;animation:glint 3s linear infinite}
+ }
+}
+@keyframes glint{to{mask-position:0% 0}}
 @keyframes shine{to{background-position:-50%}}
 #thumb,#back{background:#d4a873;color:#071931;border-radius:50%;position:absolute;width:50px;height:50px;font:28px/50px Arial}
 #thumb{left:6px;top:calc(50% - 25px)}
@@ -117,6 +124,7 @@ function show(n){
  back.hidden=!n;present.hidden=n!==9;message.hidden=n===9
  star.hidden=!n||n===9;slider.hidden=!!n
  label.textContent=phrases[n]||''
+ label.dataset.shine=label.textContent
  star.style.left=[0,47,22,76,52,17,73,41,62][n]+'%'
  star.style.top=(n%2?85:86)+'%'
  message.innerHTML=n?(n===9?'':'<small>✦ &nbsp; 0'+n+' / 08 &nbsp; ✦</small>'+wishes[n-1]):'С днём рождения,<strong>Альфацентавра!</strong>'
